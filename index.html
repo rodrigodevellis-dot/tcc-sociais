@@ -4665,6 +4665,900 @@ nav.drawer-nav a.drawer-sub[aria-current="page"]{
   .mob-pop-close,.mob-pop-backdrop{display:none!important}
 }
 /* MOBILE_V1_CSS_END */
+/* CAP2_FLUXO_V1_CSS_START */
+#cap2-fluxo.cf2-sheet {
+  aspect-ratio: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  padding: clamp(14px, 2vw, 22px) clamp(18px, 3.2vw, 42px) clamp(14px, 1.8vw, 20px) clamp(22px, 3.6vw, 46px);
+  gap: 10px;
+  overflow: visible;
+  --cf2-accent: #175947;
+  --cf2-soft: #eef4ec;
+  --cf2-border: #94b0a2;
+  --cf2-arrow: #175947;
+  --cf2-card-w: clamp(280px, 34%, 360px);
+  --cf2-card-h: 168px;
+  --cf2-conn-h: 52px;
+}
+
+#cap2-fluxo[data-phase="phase1"] {
+  --cf2-accent: #175947;
+  --cf2-soft: #eef4ec;
+  --cf2-border: #94b0a2;
+  --cf2-arrow: #175947;
+}
+
+#cap2-fluxo[data-phase="phase2"] {
+  --cf2-accent: #a55a20;
+  --cf2-soft: #f8efe5;
+  --cf2-border: #dfb48c;
+  --cf2-arrow: #ce762d;
+}
+
+#cap2-fluxo[data-phase="phase3"] {
+  --cf2-accent: #192f2a;
+  --cf2-soft: #ebeee6;
+  --cf2-border: #2e4d45;
+  --cf2-arrow: #ce762d;
+}
+
+/* 1. Cabeçalho compacto da folha */
+#cap2-fluxo .cf2-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+#cap2-fluxo .cf2-title {
+  font: normal clamp(1.22rem, 2vw, 1.72rem)/1.14 Georgia, serif;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  margin: 0;
+}
+
+#cap2-fluxo .cf2-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#cap2-fluxo .cf2-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#cap2-fluxo .cf2-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background: #f4f4eb;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--ink);
+  font: 550 0.78rem/1.15 system-ui, -apple-system, sans-serif;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+#cap2-fluxo .cf2-tab:hover,
+#cap2-fluxo .cf2-tab:focus-visible {
+  background: #e5ebdf;
+  border-color: #829889;
+}
+
+#cap2-fluxo .cf2-tab-num {
+  font: 700 0.72rem monospace;
+  color: var(--green);
+}
+
+#cap2-fluxo .cf2-tab[data-phase="phase2"] .cf2-tab-num {
+  color: #a55a20;
+}
+
+#cap2-fluxo .cf2-tab[data-phase="phase3"] .cf2-tab-num {
+  color: #192f2a;
+}
+
+#cap2-fluxo .cf2-tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #faf8f0;
+}
+
+#cap2-fluxo .cf2-tab[aria-selected="true"] .cf2-tab-num {
+  color: #a8d5c2;
+}
+
+#cap2-fluxo .cf2-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  background: var(--paper);
+  border: 1px solid #9cb0a3;
+  border-radius: 6px;
+  color: var(--ink);
+  font: 600 0.78rem/1.15 system-ui, -apple-system, sans-serif;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#cap2-fluxo .cf2-map-btn:hover,
+#cap2-fluxo .cf2-map-btn:focus-visible {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+/* 2. Palco vertical fixo (zero flutuação) */
+#cap2-fluxo .cf2-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 60vh, 540px);
+  background-color: #f4f4eb;
+  background-image: radial-gradient(#d6ddd2 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  overflow: hidden;
+  user-select: none;
+}
+
+#cap2-fluxo .cf2-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Trilha vertical travada em left: 50%; anima apenas Y */
+#cap2-fluxo .cf2-track {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--cf2-card-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+}
+
+/* Cartões uniformes (168px de altura) */
+#cap2-fluxo .cf2-slot {
+  width: 100%;
+  height: var(--cf2-card-h);
+  flex-shrink: 0;
+  transform-origin: center center;
+  transition: opacity 0.3s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#cap2-fluxo .cf2-slot.is-active {
+  opacity: 1;
+  transform: scale(1);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+#cap2-fluxo .cf2-slot.is-adjacent {
+  opacity: 0.38;
+  transform: scale(0.95);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+#cap2-fluxo .cf2-slot.is-adjacent:hover {
+  opacity: 0.62;
+}
+
+#cap2-fluxo .cf2-slot.is-distant {
+  opacity: 0.06;
+  transform: scale(0.92);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#cap2-fluxo .cf2-stage.is-expanded .cf2-slot.is-adjacent {
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+#cap2-fluxo .cf2-card {
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(25, 47, 42, 0.08), 0 1px 3px rgba(25, 47, 42, 0.05);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#cap2-fluxo .cf2-card[data-phase="phase1"] {
+  border-left-color: #175947;
+}
+
+#cap2-fluxo .cf2-card[data-phase="phase2"] {
+  border-left-color: #a55a20;
+}
+
+#cap2-fluxo .cf2-card[data-phase="phase3"] {
+  border-left-color: #192f2a;
+}
+
+#cap2-fluxo .cf2-slot.is-active .cf2-card[data-phase="phase1"] {
+  border-color: #94b0a2;
+  border-left-color: #175947;
+}
+
+#cap2-fluxo .cf2-slot.is-active .cf2-card[data-phase="phase2"] {
+  border-color: #dfb48c;
+  border-left-color: #a55a20;
+}
+
+#cap2-fluxo .cf2-slot.is-active .cf2-card[data-phase="phase3"] {
+  border-color: #2e4d45;
+  border-left-color: #192f2a;
+}
+
+#cap2-fluxo .cf2-slot.is-active:hover .cf2-card {
+  box-shadow: 0 12px 28px rgba(25, 47, 42, 0.13), 0 2px 6px rgba(25, 47, 42, 0.06);
+}
+
+#cap2-fluxo .cf2-card-top {
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#cap2-fluxo .cf2-kicker {
+  font: 700 0.72rem monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #175947;
+  white-space: nowrap;
+}
+
+#cap2-fluxo .cf2-card[data-phase="phase2"] .cf2-kicker {
+  color: #a55a20;
+}
+
+#cap2-fluxo .cf2-card[data-phase="phase3"] .cf2-kicker {
+  color: #192f2a;
+}
+
+#cap2-fluxo .cf2-hint-pill {
+  font: 600 0.69rem monospace;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: #f4f4eb;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#cap2-fluxo .cf2-slot.is-active:hover .cf2-hint-pill {
+  border-color: var(--cf2-accent);
+  color: var(--cf2-accent);
+  background: var(--cf2-soft);
+}
+
+#cap2-fluxo .cf2-stage.is-expanded .cf2-slot.is-active .cf2-hint-pill {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #faf8f0;
+}
+
+#cap2-fluxo .cf2-card-title {
+  margin: 8px 0 0;
+  font: 600 1.08rem/1.22 Georgia, serif;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+#cap2-fluxo .cf2-card-snippet {
+  margin: 7px 0 0;
+  font: 400 0.83rem/1.4 system-ui, -apple-system, sans-serif;
+  color: #42534a;
+}
+
+/* Conectores verticais fixos (52px) */
+#cap2-fluxo .cf2-conn {
+  width: 100%;
+  height: var(--cf2-conn-h);
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+#cap2-fluxo .cf2-conn.is-lit {
+  opacity: 0.96;
+}
+
+#cap2-fluxo .cf2-conn.is-muted {
+  opacity: 0.34;
+}
+
+#cap2-fluxo .cf2-conn.is-distant {
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+#cap2-fluxo .cf2-stage.is-expanded .cf2-conn {
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Pílula de troca de seção em position: absolute (zero deslocamento) */
+#cap2-fluxo .cf2-conn-pill {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 18px);
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  font: 700 0.68rem monospace;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(25, 47, 42, 0.06);
+}
+
+#cap2-fluxo .cf2-conn.is-lit[data-phase="phase1"] .cf2-conn-pill {
+  border-color: #94b0a2;
+  color: #175947;
+  background: #eef4ec;
+}
+
+#cap2-fluxo .cf2-conn.is-lit[data-phase="phase2"] .cf2-conn-pill {
+  border-color: #dfb48c;
+  color: #a55a20;
+  background: #f8efe5;
+}
+
+#cap2-fluxo .cf2-conn.is-lit[data-phase="phase3"] .cf2-conn-pill {
+  border-color: #2e4d45;
+  color: #192f2a;
+  background: #ebeee6;
+}
+
+/* Camada de setas SVG + 4 balões satélites escuros (estilo popover do site) */
+#cap2-fluxo .cf2-arrows-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 12;
+  transition: opacity 0.24s ease;
+}
+
+#cap2-fluxo .cf2-stage.is-expanded .cf2-arrows-svg {
+  opacity: 1;
+}
+
+#cap2-fluxo .cf2-sat-cluster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+#cap2-fluxo .cf2-sat {
+  position: absolute;
+  width: clamp(198px, 27%, 278px);
+  background: #192f2a;
+  color: #faf8f0;
+  border: 1px solid #2e4d45;
+  border-left: 3px solid #a8d5c2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 30px rgba(15, 30, 26, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-left-color 0.2s ease;
+}
+
+#cap2-fluxo[data-phase="phase2"] .cf2-sat {
+  border-left-color: #ce762d;
+}
+
+#cap2-fluxo[data-phase="phase3"] .cf2-sat {
+  border-left-color: #ce762d;
+}
+
+#cap2-fluxo .cf2-sat.pos-tl {
+  right: calc(50% + var(--cf2-card-w) / 2 + clamp(28px, 3.6%, 46px));
+  bottom: calc(50% + 9px);
+  transform: translate3d(14px, 6px, 0) scale(0.95);
+}
+
+#cap2-fluxo .cf2-sat.pos-bl {
+  right: calc(50% + var(--cf2-card-w) / 2 + clamp(28px, 3.6%, 46px));
+  top: calc(50% + 9px);
+  transform: translate3d(14px, -6px, 0) scale(0.95);
+}
+
+#cap2-fluxo .cf2-sat.pos-tr {
+  left: calc(50% + var(--cf2-card-w) / 2 + clamp(28px, 3.6%, 46px));
+  bottom: calc(50% + 9px);
+  transform: translate3d(-14px, 6px, 0) scale(0.95);
+}
+
+#cap2-fluxo .cf2-sat.pos-br {
+  left: calc(50% + var(--cf2-card-w) / 2 + clamp(28px, 3.6%, 46px));
+  top: calc(50% + 9px);
+  transform: translate3d(-14px, -6px, 0) scale(0.95);
+}
+
+#cap2-fluxo .cf2-stage.is-expanded .cf2-sat {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+#cap2-fluxo .cf2-sat-tag {
+  display: block;
+  font: 700 0.67rem monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a8d5c2;
+  margin-bottom: 4px;
+}
+
+#cap2-fluxo .cf2-sat-text {
+  margin: 0;
+  font: 400 0.78rem/1.38 system-ui, -apple-system, sans-serif;
+  color: #f2f5f0;
+}
+
+#cap2-fluxo .cf2-sat-ref {
+  margin: 5px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid rgba(250, 248, 240, 0.14);
+  font: 500 0.67rem monospace;
+  color: #a8d5c2;
+}
+
+#cap2-fluxo .cf2-sat-ref:empty {
+  display: none;
+}
+
+#cap2-fluxo .cf2-mob-sat-head {
+  display: none;
+}
+
+/* 3. Barra de controle do fluxograma */
+#cap2-fluxo .cf2-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px 8px;
+  background: #f4f4eb;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+#cap2-fluxo .cf2-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #dde3d8;
+}
+
+#cap2-fluxo .cf2-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cf2-accent);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+}
+
+#cap2-fluxo .cf2-ctrl-left,
+#cap2-fluxo .cf2-ctrl-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+#cap2-fluxo .cf2-ctrl-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+#cap2-fluxo .cf2-counter {
+  font: 700 0.74rem monospace;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+#cap2-fluxo .cf2-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  height: 11px;
+}
+
+#cap2-fluxo .cf2-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid #9cb0a3;
+  background: var(--paper);
+  flex-shrink: 0;
+  transition: width 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#cap2-fluxo .cf2-dot:hover {
+  border-color: var(--ink);
+}
+
+#cap2-fluxo .cf2-dot.is-done {
+  background: #9cb0a3;
+  border-color: #9cb0a3;
+}
+
+#cap2-fluxo .cf2-dot.is-active {
+  width: 20px;
+  background: var(--cf2-accent);
+  border-color: var(--cf2-accent);
+}
+
+#cap2-fluxo .cf2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.8rem/1 system-ui, -apple-system, sans-serif;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+#cap2-fluxo .cf2-btn:hover:not(:disabled),
+#cap2-fluxo .cf2-btn:focus-visible:not(:disabled) {
+  background: #e5ebdf;
+  border-color: #829889;
+}
+
+#cap2-fluxo .cf2-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#cap2-fluxo .cf2-btn-detail[aria-pressed="true"] {
+  background: var(--cf2-soft);
+  border-color: var(--cf2-accent);
+  color: var(--cf2-accent);
+}
+
+#cap2-fluxo .cf2-btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #faf8f0;
+}
+
+#cap2-fluxo .cf2-btn-primary:hover:not(:disabled),
+#cap2-fluxo .cf2-btn-primary:focus-visible:not(:disabled) {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+/* Modal do Mapa (#cf2-modal) */
+#cf2-modal.cf2-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 47, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 940;
+}
+
+#cf2-modal.cf2-modal-backdrop.is-open {
+  display: flex;
+}
+
+#cf2-modal .cf2-modal-sheet {
+  width: min(660px, 100%);
+  max-height: 85vh;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 22px 52px rgba(15, 30, 26, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#cf2-modal .cf2-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--edge);
+  background: #f4f4eb;
+}
+
+#cf2-modal .cf2-modal-head h3 {
+  margin: 0;
+  font: 600 1.06rem Georgia, serif;
+  color: var(--ink);
+}
+
+#cf2-modal .cf2-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cf2-modal .cf2-modal-close:hover,
+#cf2-modal .cf2-modal-close:focus-visible {
+  background: #e5ebdf;
+  border-color: var(--green);
+}
+
+#cf2-modal .cf2-modal-list {
+  padding: 14px 18px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#cf2-modal .cf2-map-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#cf2-modal .cf2-map-group-title {
+  font: 700 0.72rem monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 2px;
+  color: #175947;
+}
+
+#cf2-modal .cf2-map-group-title[data-phase="phase2"] {
+  color: #a55a20;
+}
+
+#cf2-modal .cf2-map-group-title[data-phase="phase3"] {
+  color: #192f2a;
+}
+
+#cf2-modal .cf2-map-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
+  background: #f4f4eb;
+  text-align: left;
+  color: var(--ink);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+#cf2-modal .cf2-map-item:hover,
+#cf2-modal .cf2-map-item:focus-visible {
+  background: #e5ebdf;
+  border-color: #829889;
+}
+
+#cf2-modal .cf2-map-item.is-current {
+  background: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 0 2px 8px rgba(25, 47, 42, 0.09);
+}
+
+#cf2-modal .cf2-map-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 0.72rem monospace;
+  color: #faf8f0;
+  background: #175947;
+}
+
+#cf2-modal .cf2-map-num[data-phase="phase2"] {
+  background: #a55a20;
+}
+
+#cf2-modal .cf2-map-num[data-phase="phase3"] {
+  background: #192f2a;
+}
+
+#cf2-modal .cf2-map-label {
+  font: 600 0.84rem/1.25 system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+}
+
+#cf2-modal .cf2-map-now {
+  font: 700 0.68rem monospace;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* Responsividade (<= 900px): satélites em grade abaixo do cartão sem sobrepor */
+@media screen and (max-width: 900px) {
+  #cap2-fluxo.cf2-sheet {
+    --cf2-card-w: min(360px, calc(100% - 24px));
+  }
+
+  #cap2-fluxo .cf2-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #cap2-fluxo .cf2-stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  #cap2-fluxo .cf2-viewport {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+  }
+
+  #cap2-fluxo .cf2-arrows-svg {
+    display: none;
+  }
+
+  #cap2-fluxo .cf2-sat-cluster {
+    position: static;
+    inset: auto;
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--edge);
+    background: #ebeee5;
+    pointer-events: auto;
+  }
+
+  #cap2-fluxo .cf2-stage.is-expanded .cf2-sat-cluster {
+    display: grid;
+  }
+
+  #cap2-fluxo .cf2-mob-sat-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #cap2-fluxo .cf2-mob-sat-title {
+    font: 700 0.7rem monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  #cap2-fluxo .cf2-mob-sat-close {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--edge);
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 0.72rem system-ui, -apple-system, sans-serif;
+  }
+
+  #cap2-fluxo .cf2-sat.pos-tl,
+  #cap2-fluxo .cf2-sat.pos-bl,
+  #cap2-fluxo .cf2-sat.pos-tr,
+  #cap2-fluxo .cf2-sat.pos-br {
+    position: static;
+    width: 100%;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #cap2-fluxo .cf2-sat-cluster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #cap2-fluxo .cf2-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #cap2-fluxo .cf2-ctrl-center {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  #cap2-fluxo .cf2-btn {
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+}
+
+@media print {
+  #cap2-fluxo .cf2-bar,
+  #cap2-fluxo .cf2-controls,
+  #cap2-fluxo .cf2-hint-pill,
+  #cf2-modal {
+    display: none !important;
+  }
+}
+/* CAP2_FLUXO_V1_CSS_END */
 </style></head>
 <body>
 <header class="top-brand"><div class="brand-line"><strong>Opacidade Algorítmica</strong><span class="brand-sep" aria-hidden="true">·</span><span class="brand-sub">Mercado, Estado e Aprendizado de Máquina</span></div></header>
@@ -4687,7 +5581,11 @@ nav.drawer-nav a.drawer-sub[aria-current="page"]{
       <a class="drawer-sub" href="#introducao-1-5">1.5 Governo, mercado e moderação automatizada</a>
       <a class="drawer-sub" href="#introducao-1-6">1.6 Metodologia</a>
     </div>
-    <a href="#slide-2">2. A Meta no campo econômico</a>
+    
+<!-- CAP2_FLUXO_V1_NAV_START -->
+    <a href="#cap2-fluxo">2.0 Fluxograma · A Meta no campo econômico</a>
+<!-- CAP2_FLUXO_V1_NAV_END -->
+<a href="#slide-2">2. A Meta no campo econômico</a>
     <div class="drawer-subs" data-for="slide-2" aria-label="Subseções do capítulo 2">
       <a class="drawer-sub" href="#cap2-2-1">2.1 Controle de canal e ocupação do meio</a>
       <a class="drawer-sub" href="#cap2-2-2">2.2 A posição da Meta no campo econômico</a>
@@ -4887,7 +5785,7 @@ nav.drawer-nav a.drawer-sub[aria-current="page"]{
   <div class="cap-nav-bar" role="navigation" aria-label="Navegação entre capítulos">
     <a class="cap-nav-btn cap-nav-prev" href="#slide-0">← Capa</a>
     <span class="cap-nav-pos">Capítulo 1 de 5</span>
-    <a class="cap-nav-btn cap-nav-next" href="#slide-2">2. Campo econômico →</a>
+    <a class="cap-nav-btn cap-nav-next" href="#cap2-fluxo">2.0 Fluxograma →</a>
   </div>
 </section>
 
@@ -6436,6 +7334,88 @@ nav.drawer-nav a.drawer-sub[aria-current="page"]{
     </div>
   </div>
 </section>
+<!-- CAP2_FLUXO_V1_SECTION_START -->
+<section class="sheet cf2-sheet" id="cap2-fluxo" data-phase="phase1" aria-labelledby="cf2-title">
+  <div class="cf2-head">
+    <h2 class="cf2-title" id="cf2-title">Fluxo · 2. A Meta no campo econômico</h2>
+    <div class="cf2-bar">
+      <div class="cf2-tabs" id="cf2-tabs" role="tablist" aria-label="Seções do Capítulo 2"></div>
+      <button type="button" class="cf2-map-btn" id="cf2-map-btn" title="Abrir índice dos 42 passos">Mapa (42)</button>
+    </div>
+  </div>
+
+  <div class="cf2-stage" id="cf2-stage" aria-live="polite">
+    <div class="cf2-viewport" id="cf2-viewport">
+      <div class="cf2-track" id="cf2-track"></div>
+    </div>
+
+    <svg class="cf2-arrows-svg" id="cf2-arrows-svg" aria-hidden="true">
+      <defs>
+        <marker id="cf2-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+      <path id="cf2-arrow-tl" fill="none" stroke-width="1.75" stroke-linecap="round" marker-end="url(#cf2-arrowhead)" />
+      <path id="cf2-arrow-bl" fill="none" stroke-width="1.75" stroke-linecap="round" marker-end="url(#cf2-arrowhead)" />
+      <path id="cf2-arrow-tr" fill="none" stroke-width="1.75" stroke-linecap="round" marker-end="url(#cf2-arrowhead)" />
+      <path id="cf2-arrow-br" fill="none" stroke-width="1.75" stroke-linecap="round" marker-end="url(#cf2-arrowhead)" />
+    </svg>
+
+    <div class="cf2-sat-cluster" id="cf2-sat-cluster" aria-hidden="true">
+      <div class="cf2-mob-sat-head">
+        <span class="cf2-mob-sat-title">Pontos-chave do passo</span>
+        <button type="button" class="cf2-mob-sat-close" id="cf2-mob-sat-close">Fechar ×</button>
+      </div>
+      <article class="cf2-sat pos-tl" id="cf2-sat-tl">
+        <span class="cf2-sat-tag"></span>
+        <p class="cf2-sat-text"></p>
+        <p class="cf2-sat-ref"></p>
+      </article>
+      <article class="cf2-sat pos-bl" id="cf2-sat-bl">
+        <span class="cf2-sat-tag"></span>
+        <p class="cf2-sat-text"></p>
+        <p class="cf2-sat-ref"></p>
+      </article>
+      <article class="cf2-sat pos-tr" id="cf2-sat-tr">
+        <span class="cf2-sat-tag"></span>
+        <p class="cf2-sat-text"></p>
+        <p class="cf2-sat-ref"></p>
+      </article>
+      <article class="cf2-sat pos-br" id="cf2-sat-br">
+        <span class="cf2-sat-tag"></span>
+        <p class="cf2-sat-text"></p>
+        <p class="cf2-sat-ref"></p>
+      </article>
+    </div>
+  </div>
+
+  <div class="cf2-controls" role="region" aria-label="Controles do fluxograma vertical">
+    <div class="cf2-progress-track" aria-hidden="true">
+      <div class="cf2-progress-fill" id="cf2-progress-fill"></div>
+    </div>
+
+    <div class="cf2-ctrl-left">
+      <button type="button" class="cf2-btn" id="cf2-prev">↑ Anterior</button>
+    </div>
+
+    <div class="cf2-ctrl-center">
+      <span class="cf2-counter" id="cf2-counter">1 / 42</span>
+      <div class="cf2-dots" id="cf2-dots" role="tablist" aria-label="Passos da seção ativa"></div>
+    </div>
+
+    <div class="cf2-ctrl-right">
+      <button type="button" class="cf2-btn cf2-btn-detail" id="cf2-detail-btn" aria-pressed="false">Detalhes</button>
+      <button type="button" class="cf2-btn cf2-btn-primary" id="cf2-next">Próximo ↓</button>
+    </div>
+  </div>
+
+  <div class="cap-nav-bar" role="navigation" aria-label="Navegação entre capítulos">
+    <a class="cap-nav-btn cap-nav-prev" href="#slide-1">← 1. Introdução</a>
+    <span class="cap-nav-pos">Fluxo do Capítulo 2 · 42 passos</span>
+    <a class="cap-nav-btn cap-nav-next" href="#slide-2">2. A Meta no campo econômico →</a>
+  </div>
+</section>
+<!-- CAP2_FLUXO_V1_SECTION_END -->
 <section class="sheet c2-sec" id="slide-2" aria-labelledby="cap2-title-0">
   <div class="c2-head">
     <h2 id="cap2-title-0">2. A Meta no campo econômico brasileiro</h2>
@@ -6610,7 +7590,7 @@ nav.drawer-nav a.drawer-sub[aria-current="page"]{
   </div>
 
   <div class="cap-nav-bar" role="navigation" aria-label="Navegação entre capítulos">
-    <a class="cap-nav-btn cap-nav-prev" href="#slide-1">← 1. Introdução</a>
+    <a class="cap-nav-btn cap-nav-prev" href="#cap2-fluxo">← 2.0 Fluxograma</a>
     <span class="cap-nav-pos">Capítulo 2 de 5</span>
     <a class="cap-nav-btn cap-nav-next" href="#slide-3">3. Algoritmo e opacidade →</a>
   </div>
@@ -11102,7 +12082,7 @@ render();
 <!-- NAV_CAP_V1_START -->
 <script>
 (()=>{
-  const CHAPTER_IDS=['slide-0','slide-1','slide-2','slide-3','slide-4','slide-5'];
+  const CHAPTER_IDS=['slide-0','slide-1','cap2-fluxo','slide-2','slide-3','slide-4','slide-5'];
 
   function getActiveId(){
     const active=document.querySelector('.sheet.active');
@@ -11238,4 +12218,983 @@ render();
 })();
 </script>
 <!-- MOBILE_V1_JS_END -->
+<!-- CAP2_FLUXO_V1_JS_START -->
+<div id="cf2-modal" class="cf2-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cf2-modal-title" aria-hidden="true">
+  <div class="cf2-modal-sheet">
+    <div class="cf2-modal-head">
+      <h3 id="cf2-modal-title">Mapa do Fluxo · Capítulo 2 (42 passos)</h3>
+      <button type="button" class="cf2-modal-close" id="cf2-modal-close" aria-label="Fechar mapa">×</button>
+    </div>
+    <div class="cf2-modal-list" id="cf2-modal-list"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const sectionEl = document.getElementById('cap2-fluxo');
+  if (!sectionEl) return;
+
+  /* ==================== METADADOS DAS 6 SEÇÕES E 3 FASES ==================== */
+  const SECTIONS = [
+    { key: 'Abertura', num: '2.0', label: 'Abertura', fullLabel: 'Abertura do Capítulo 2 (5 passos)', phase: 'phase1' },
+    { key: '2.1', num: '2.1', label: 'Meio e IA', fullLabel: '2.1 A Meta e a Meta AI no Brasil (9 passos)', phase: 'phase1' },
+    { key: '2.2', num: '2.2', label: 'Campo', fullLabel: '2.2 A posição da Meta no campo econômico (6 passos)', phase: 'phase1' },
+    { key: '2.3', num: '2.3', label: 'Dados', fullLabel: '2.3 Extrativismo de dados e concentração (5 passos)', phase: 'phase2' },
+    { key: '2.4', num: '2.4', label: 'Termos', fullLabel: '2.4 Barganha maussiana e termos de uso (6 passos)', phase: 'phase2' },
+    { key: '2.5', num: '2.5', label: 'Estado', fullLabel: '2.5 A empresa diante do Estado (11 passos)', phase: 'phase3' }
+  ];
+
+  const SECTION_MAP = {};
+  SECTIONS.forEach((sec) => { SECTION_MAP[sec.key] = sec; });
+
+  const PHASE_ARROW_COLOR = {
+    phase1: '#175947',
+    phase2: '#ce762d',
+    phase3: '#ce762d'
+  };
+
+  const PHASE_CONN_COLOR = {
+    phase1: '#175947',
+    phase2: '#a55a20',
+    phase3: '#192f2a'
+  };
+
+  /* ==================== 42 PASSOS FIÉIS AO CAPÍTULO 2 ==================== */
+  /* Abertura (5) + 2.1 (9) + 2.2 (6) + 2.3 (5) + 2.4 (6) + 2.5 (11) = 42 */
+  const STEPS = [
+    /* ---------- ABERTURA (1 a 5) · Fase 1 ---------- */
+    {
+      id: 1, sectionKey: 'Abertura',
+      title: 'Do Facebook à Meta Platforms',
+      snippet: 'A troca de marca durante os Facebook Papers preservou intacta a concentração cotidiana de aplicativos no Brasil.',
+      satellites: [
+        { tag: 'REBRANDING', text: 'Outubro de 2021: apresenta-se como "empresa de tecnologia social" mantendo o nome antigo na rede.', ref: 'AP; Bernardo, 2021' },
+        { tag: 'VAZAMENTO', text: 'Documentos internos revelaram danos conhecidos e resistência a corrigi-los por engajamento e receita.', ref: 'Wells et al., 2021' },
+        { tag: 'CONGLOMERADO', text: '"Família de aplicativos": Facebook, Instagram, Messenger, Threads e WhatsApp (adquirido em 2014).', ref: 'Meta, 2024; Forbes, 2025' },
+        { tag: 'ROTINA NO BRASIL', text: 'Uso diário entre internautas de 16+ anos: 91% WhatsApp, 73% Instagram e 57% Facebook.', ref: 'NIC.br, 2026, p. 3' }
+      ]
+    },
+    {
+      id: 2, sectionKey: 'Abertura',
+      title: 'Filial e controladora no polo passivo',
+      snippet: 'A petição do MPF distingue a representante brasileira da controladora norte-americana para viabilizar cumprimento imediato.',
+      satellites: [
+        { tag: 'RÉS NA AÇÃO', text: 'Facebook Serviços Online do Brasil Ltda. (filial operacional) e Meta Platforms, Inc. (controladora nos EUA).', ref: 'Brasil, 2026e, p. 2' },
+        { tag: 'BASE JURÍDICA', text: 'Inclusão da filial apoiada na responsabilidade solidária do grupo econômico e no Marco Civil da Internet.', ref: 'Brasil, 2026e, p. 2' },
+        { tag: 'EFICÁCIA', text: 'Garante citação direta em São Paulo para cumprir eventual liminar durante o período eleitoral.', ref: 'Brasil, 2026e, p. 2' },
+        { tag: 'ATALHO PROCESSUAL', text: 'Evita depender de carta rogatória internacional para acionar a provedora global das redes.', ref: 'Brasil, 2026e, p. 2' }
+      ]
+    },
+    {
+      id: 3, sectionKey: 'Abertura',
+      title: 'Separação formal e operação integrada',
+      snippet: 'No plano enviado ao TSE em agosto de 2026, o grupo separa entidades societárias, mas descreve atuação unificada.',
+      satellites: [
+        { tag: 'DISTINÇÃO FORMAL', text: 'Trata à parte Meta (FB, IG, Threads) e WhatsApp LLC como entidade legal distinta.', ref: 'Meta, 2026, p. 2, 65' },
+        { tag: 'SINERGIA', text: 'WhatsApp veicula anúncios pelo sistema da Meta e compartilha estratégias de mitigação.', ref: 'Meta, 2026, p. 35, 81, 84' },
+        { tag: 'TEMPO REAL', text: 'Centro de Operações de Produtos de Integridade ativado conjuntamente durante a campanha.', ref: 'Meta, 2026, p. 35, 81' },
+        { tag: 'DEFESA ÚNICA', text: 'Um único escritório representa todo o grupo no Brasil: 112 advogados e 59 apoios em dois turnos.', ref: 'Meta, 2026, p. 63, 89' }
+      ]
+    },
+    {
+      id: 4, sectionKey: 'Abertura',
+      title: 'Modelo de negócio e economia da atenção',
+      snippet: 'Serviços gratuitos financiados pelo Vale do Silício operam para reter atenção humana e convertê-la em publicidade.',
+      satellites: [
+        { tag: 'FINANCIAMENTO', text: 'Desde o fim dos anos 2000, capital de risco financiou crescimento gratuito visando receita publicitária.', ref: 'Fisher, 2023, cap. 5' },
+        { tag: 'ESCALA DE TEMPO', text: 'No YouTube, essa lógica fixou em 2012 a meta de 1 bilhão de horas assistidas por dia.', ref: 'Fisher, 2023, cap. 5' },
+        { tag: 'DISCÓRDIA INTERNA', text: 'Estudo interno do Facebook (2018) alertou para estímulo à discórdia; recomendações foram engavetadas.', ref: 'Fisher, 2023, Prólogo' },
+        { tag: 'RELEVO NO BRASIL', text: 'A média brasileira de tempo diante das telas supera a da América Latina e do Norte Global.', ref: 'Amorim et al., 2025, p. 5' }
+      ]
+    },
+    {
+      id: 5, sectionKey: 'Abertura',
+      title: 'Desintermediação e roteiro do capítulo',
+      snippet: 'A infraestrutura mercadológica acelera fluxos, tensiona mediações democráticas e orienta as cinco seções do capítulo.',
+      satellites: [
+        { tag: 'ACELERAÇÃO', text: 'Mídias digitais aceleram a temporalidade sociotécnica e aprofundam a desestabilização institucional.', ref: 'Cesarino, 2022, cap. 2' },
+        { tag: 'DESINTERMEDIAÇÃO', text: 'Acirra desconfiança em imprensa, academia e instituições, unindo crise na ciência e na política.', ref: 'Cesarino, 2022, caps. 2-3' },
+        { tag: 'ESFERA PÚBLICA', text: 'Fazer política passa a prescindir de partidos, movimentos organizados e jornalistas.', ref: 'Cesarino, 2022, cap. 3' },
+        { tag: 'OBJETIVO DO CAP. 2', text: 'Situar a Meta no campo econômico (2.1-2.4) e diante do Estado (2.5), cumprindo o 1º objetivo específico.', ref: 'Cap. 2, p. 21' }
+      ]
+    },
+
+    /* ---------- 2.1 MEIO E META AI (6 a 14) · Fase 1 ---------- */
+    {
+      id: 6, sectionKey: '2.1',
+      title: 'Meta AI no Brasil e freio cautelar da ANPD',
+      snippet: 'Antes da integração automática do assistente em outubro de 2024, a ANPD suspendeu o treino de IA com dados locais.',
+      satellites: [
+        { tag: 'INTEGRAÇÃO', text: 'Meta AI chegou aos aplicativos cotidianos a partir de outubro de 2024.', ref: 'Neri, 2024' },
+        { tag: 'ADIAMENTO', text: 'Em julho de 2024, a empresa adiou o lançamento atribuindo a decisão a incertezas regulatórias.', ref: 'Medeiros, 2024' },
+        { tag: 'SUSPENSÃO ANPD', text: 'Autoridade suspendeu cláusula que permitia treinar IA generativa com dados inclusive de não usuários.', ref: 'Brasil, 2024[2]' },
+        { tag: 'INDÍCIOS', text: 'Inadequação de hipótese legal, opacidade, restrição a direitos de titulares e riscos a menores.', ref: 'Brasil, 2024[1]' }
+      ]
+    },
+    {
+      id: 7, sectionKey: '2.1',
+      title: 'Ocupação da interface sem desativação',
+      snippet: 'Instalado diretamente na tela inicial e na busca do WhatsApp, o assistente transformou o canal em liderança móvel.',
+      satellites: [
+        { tag: 'TELA INICIAL', text: 'Superado o impasse, a ferramenta entrou na interface de aplicativos já instalados no cotidiano.', ref: 'Mozelli, 2024' },
+        { tag: 'SEM OPT-OUT', text: 'Em nota sobre a barra de pesquisa do WhatsApp, a Meta confirmou: "o usuário não pode desativá-la".', ref: 'Diário do Comércio, 2024' },
+        { tag: 'LIDERANÇA MÓVEL', text: 'Entre brasileiros que acessam a internet apenas pelo celular, 38% citam a IA do WhatsApp.', ref: 'NIC.br, 2026, p. 4' },
+        { tag: 'PESO DO CANAL', text: 'A adoção decorre menos de busca autônoma do que da ocupação de uma passagem cotidiana.', ref: 'Cap. 2.1, p. 22' }
+      ]
+    },
+    {
+      id: 8, sectionKey: '2.1',
+      title: 'CADE suspende veto a rivais de IA',
+      snippet: 'A tentativa de proibir empresas de inteligência artificial no WhatsApp empresarial provocou intervenção concorrencial.',
+      satellites: [
+        { tag: 'PROIBIÇÃO', text: 'Novos termos vedariam, a partir de jan. 2026, companhias cujo produto principal fosse IA.', ref: 'Borges, 2025' },
+        { tag: 'INQUÉRITO', text: 'Superintendência-Geral do CADE apurou abuso de posição dominante e risco de fechar mercado.', ref: 'Brasil, 2026[2]' },
+        { tag: 'RECURSO NEGADO', text: 'Meta alegou sobrecarga técnica e ausência de dependência; Tribunal manteve suspensão por unanimidade.', ref: 'Brasil, 2026[6]' },
+        { tag: 'ALAVANCAGEM', text: 'Presidente do CADE: empresa buscava alavancar IA a partir do domínio em mensageria instantânea.', ref: 'IstoÉ Dinheiro, 2026' }
+      ]
+    },
+    {
+      id: 9, sectionKey: '2.1',
+      title: 'Da proibição ao preço: multa diária do CADE',
+      snippet: 'Após a suspensão do veto formal, a Meta instituiu cobrança por mensagem com efeito equivalente à exclusão.',
+      satellites: [
+        { tag: 'COBRANÇA', text: 'Novos termos passaram a cobrar por mensagens de chatbots de IA, enquadradas como marketing.', ref: 'Brasil, 2026[3]' },
+        { tag: 'EFEITO EQUIVALENTE', text: 'Relator no CADE: condições economicamente onerosas produzem efeitos semelhantes ao veto formal.', ref: 'Brasil, 2026[3]' },
+        { tag: 'MULTA DIÁRIA', text: 'Tribunal manteve por unanimidade a autuação e multa de R$ 250 mil/dia até liberação sem ônus.', ref: 'Brasil, 2026[3]' },
+        { tag: 'TERMOS EM DISPUTA', text: 'Primeiro pela proibição e depois pelo preço, termos de uso definem quem opera no canal controlado.', ref: 'Cap. 2.1, p. 22-23' }
+      ]
+    },
+    {
+      id: 10, sectionKey: '2.1',
+      title: 'Arquitetura comercial do WhatsApp',
+      snippet: 'O plano entregue ao TSE revela uma estrutura em três camadas que articula uso gratuito e frente empresarial paga.',
+      satellites: [
+        { tag: 'BASE GRATUITA', text: 'WhatsApp Messenger (uso pessoal) e Aplicativo WhatsApp Business (pequenas empresas e catálogos).', ref: 'Meta, 2026, p. 66' },
+        { tag: 'API MONETIZADA', text: 'Plataforma WhatsApp Business (API): médias/grandes empresas, marketing personalizado e bots.', ref: 'Meta, 2026, p. 66-67' },
+        { tag: 'ANÚNCIOS', text: 'Veicula publicidade em Status e Canais (aba Atualizações), vedando atualmente temas políticos.', ref: 'Meta, 2026, p. 82, 84' },
+        { tag: 'FATIA EM DISPUTA', text: 'A camada empresarial monetizada delimita o mercado disputado no CADE em torno da Meta AI.', ref: 'Brasil, 2026[2]; 2026[3]' }
+      ]
+    },
+    {
+      id: 11, sectionKey: '2.1',
+      title: 'Eleições de 2024: erros sobre candidatos',
+      snippet: 'Lançada entre os dois turnos municipais, a Meta AI passou a mediar o debate e produziu dados eleitorais incorretos.',
+      satellites: [
+        { tag: 'CALENDÁRIO', text: 'Lançada em 9 out. 2024, entre os turnos de 6 e 27 out., primeiro pleito com IA popularizada.', ref: 'Meta, 2024; Cruz et al., 2024' },
+        { tag: 'MEDIAÇÃO', text: 'Apresentada como forma de consultar a web sem sair do aplicativo e sem opção de desativação.', ref: 'Meta, 2024' },
+        { tag: 'OBSERVATÓRIO', text: 'Observatório IA nas Eleições documentou erros nas plataformas do Google e da Meta.', ref: 'Cruz et al., 2024, p. 2, 11' },
+        { tag: 'TESTE EM SP', text: 'Folha (5 dias antes do 2º turno): partido/cargo falsos a Nunes e disputa presidencial de 2022 a Boulos.', ref: 'Oliveira, 2024' }
+      ]
+    },
+    {
+      id: 12, sectionKey: '2.1',
+      title: 'Limites próprios e falhas naturalizadas',
+      snippet: 'Em 2024, a empresa fixou sozinha as barreiras do assistente e tratou erros eleitorais como ajuste normal do produto.',
+      satellites: [
+        { tag: 'BARREIRAS PRÓPRIAS', text: 'Recusava imagens de candidatos, gerava urnas eletrônicas e remetia pesquisas ao site do TSE.', ref: 'Oliveira, 2024' },
+        { tag: 'JUSTIFICATIVA', text: 'Nota da empresa afirmou que modelos generativos podem dar respostas imprecisas ou inapropriadas.', ref: 'Oliveira, 2024' },
+        { tag: 'ÔNUS NO USUÁRIO', text: 'Condicionou eventuais correções ao retorno dos próprios usuários durante o pleito em curso.', ref: 'Cap. 2.1, p. 24' },
+        { tag: 'ESTADO EXTERNO', text: 'Naquele momento, o Estado aparecia como referência citada pela ferramenta, não como regulador direto.', ref: 'Cap. 2.1, p. 24' }
+      ]
+    },
+    {
+      id: 13, sectionKey: '2.1',
+      title: 'Chatbots informativos e regras do TSE em 2026',
+      snippet: 'Com o avanço dos chatbots como fonte de notícias, o TSE impôs vedações respondidas parcialmente sob sigilo pela Meta.',
+      satellites: [
+        { tag: 'USO INTENSO', text: '54% usam WhatsApp quase o tempo todo; 13% consultam chatbots para notícias (19% abaixo de 25 anos).', ref: 'NIC.br; Reuters, 2026' },
+        { tag: 'RES. 23.755/2026', text: 'TSE proíbe ranquear candidaturas, indicar preferência, gerar deepfake sexual ou violência política.', ref: 'Brasil, 2019, art. 28, §1º-C' },
+        { tag: 'PLANO DA META', text: 'Declara listas de bloqueio, testes de segurança, barreiras de proteção e respostas prontas.', ref: 'Meta, 2026, p. 44-52' },
+        { tag: 'SIGILO', text: 'Versão pública tarja mecanismos como confidenciais, ocultando critérios operacionais cotidianos.', ref: 'Meta, 2026; Prior, 2003' }
+      ]
+    },
+    {
+      id: 14, sectionKey: '2.1',
+      title: 'Foucault: segurança e ocupação do meio',
+      snippet: 'A força da empresa opera menos pela proibição isolada do que pela gestão das passagens por onde tudo circula.',
+      satellites: [
+        { tag: 'TRÊS LÓGICAS', text: 'Lei proíbe e pune; disciplina vigia e prescreve; segurança regula séries prováveis em um meio.', ref: 'Foucault, 2008b, p. 8-9, 27' },
+        { tag: 'MEIO E CIRCULAÇÃO', text: 'Como no plano de Nantes (séc. XVIII), organiza-se o que já existe para maximizar boa e conter má circulação.', ref: 'Foucault, 2008b, p. 24-28' },
+        { tag: 'APLICAÇÃO À META', text: 'Meta AI ocupa aplicativos existentes; cobrança no CADE e listas sigilosas no TSE regulam o fluxo.', ref: 'Cap. 2.1, p. 25-26' },
+        { tag: 'RECOMBINACÃO', text: 'Segurança não suprime lei e disciplina, mas as rearticula junto ao Estado na gestão das passagens.', ref: 'Foucault, 2008b, p. 14, 61' }
+      ]
+    },
+
+    /* ---------- 2.2 CAMPO ECONÔMICO (15 a 20) · Fase 1 ---------- */
+    {
+      id: 15, sectionKey: '2.2',
+      title: 'Posição dominante no campo econômico',
+      snippet: 'Pierre Bourdieu responde de onde vem a força para ocupar o meio: do volume e da estrutura de capitais acumulados.',
+      satellites: [
+        { tag: 'CAPITAL COMERCIAL', text: 'Peso da firma depende de seu capital, incluindo controle das redes de distribuição e marketing.', ref: 'Bourdieu, 2005, p. 24-25' },
+        { tag: 'REGRA DO JOGO', text: 'Posição estrutural permite às dominantes definir regularidades, regras e limites do jogo.', ref: 'Bourdieu, 2005, p. 26' },
+        { tag: 'EFEITO DE CAMPO', text: 'Por sua simples existência e ação, modificam todo o ambiente das outras empresas.', ref: 'Bourdieu, 2005, p. 26-27' },
+        { tag: 'ARTICULAÇÃO', text: 'Desloca a análise do como (ocupação do meio) para a estrutura de poder que a sustenta.', ref: 'Cap. 2.2, p. 26' }
+      ]
+    },
+    {
+      id: 16, sectionKey: '2.2',
+      title: 'Escala de capital e leitura crítica do plano',
+      snippet: 'Cifras declaradas ao TSE indicam distância financeira e organizacional frente a rivais, mas exigem cautela metodológica.',
+      satellites: [
+        { tag: 'AUTODECLARAÇÃO', text: 'Meta declara >US$ 30 bi em segurança na década, operação em >70 idiomas e >200 eleições desde 2016.', ref: 'Meta, 2026, p. 2' },
+        { tag: 'CAUTELA', text: 'Recusar a "hierarquia de credibilidade" do topo e indagar por quem e para que o registro foi feito.', ref: 'Becker, 2017b' },
+        { tag: 'DOCUMENTO EM USO', text: 'Números funcionam menos como prova de desempenho do que como indício sobre emissor e destinatário.', ref: 'Becker, 2017a; Prior, 2003' },
+        { tag: 'DISTÂNCIA', text: 'Afastado o tom autolaudatório, evidenciam escala de capital financeiro, técnico e organizacional.', ref: 'Cap. 2.2, p. 27' }
+      ]
+    },
+    {
+      id: 17, sectionKey: '2.2',
+      title: 'Oferta e demanda como construção social',
+      snippet: 'A adesão à Meta AI no celular não revela uma demanda prévia ao produto, mas um uso induzido pela própria oferta.',
+      satellites: [
+        { tag: 'CONSTRUÇÃO SOCIAL', text: 'Oferta, demanda e mercado não são dados naturais, mas produtos históricos construídos.', ref: 'Bourdieu, 2005, p. 17' },
+        { tag: 'INICIATIVA', text: 'A empresa dominante detém a iniciativa em preços, lançamentos, distribuição e promoção.', ref: 'Bourdieu, 2005, p. 36' },
+        { tag: 'INDUÇÃO DE USO', text: 'Atua para suscitar novos usuários, novos usos e utilização mais intensiva de seus produtos.', ref: 'Bourdieu, 2005, p. 37' },
+        { tag: 'EFEITO NO CANAL', text: 'Integração compulsória no WhatsApp fabrica a liderança da ferramenta no acesso móvel.', ref: 'NIC.br, 2026, p. 4' }
+      ]
+    },
+    {
+      id: 18, sectionKey: '2.2',
+      title: 'Capital simbólico e crédito de marca',
+      snippet: 'Ao inserir o assistente em marcas familiares do cotidiano, a companhia mobiliza reconhecimento acumulado como crédito.',
+      satellites: [
+        { tag: 'RECONHECIMENTO', text: 'Imagem de marca e fidelidade são capitais simbólicos fundados em conhecimento e confiança.', ref: 'Bourdieu, 2005, p. 25' },
+        { tag: 'ANALOGIA KEYNES', text: 'Como uma injeção de dinheiro em Keynes, sua eficácia depende da crença dos agentes.', ref: 'Bourdieu, 2005, p. 25' },
+        { tag: 'EXTENSÃO', text: 'Meta AI é apresentada como parte dos aplicativos que já integram a rotina da maioria no país.', ref: 'Meta, 2024' },
+        { tag: 'CONDIÇÃO', text: 'O ganho simbólico depende de os usuários estenderem ao assistente a confiança depositada nos apps.', ref: 'Cap. 2.2, p. 27-28' }
+      ]
+    },
+    {
+      id: 19, sectionKey: '2.2',
+      title: 'Posição dupla e alavancagem entre subcampos',
+      snippet: 'Dominante em mensageria e desafiante em IA, a Meta confirma o padrão sociológico de entrada por diversificação.',
+      satellites: [
+        { tag: 'DESAFIANTES', text: 'Revoluções em um campo raramente vêm de pequenos entrantes; vêm de grandes de outros subcampos.', ref: 'Bourdieu, 2005, p. 38-39' },
+        { tag: 'SINERGIA', text: 'Capital tecnológico só é eficiente quando associado a outras espécies de capital já acumuladas.', ref: 'Bourdieu, 2005, p. 38' },
+        { tag: 'TRADUÇÃO', text: 'O que o presidente do CADE chamou de "alavancagem" encontra aqui sua razão sociológica.', ref: 'Cap. 2.2, p. 28' },
+        { tag: 'FRONTEIRAS', text: 'Esses deslocamentos fragilizam divisões entre indústrias e tornam fronteiras objeto de luta.', ref: 'Bourdieu, 2005, p. 39' }
+      ]
+    },
+    {
+      id: 20, sectionKey: '2.2',
+      title: 'A fronteira atravessa o WhatsApp',
+      snippet: 'Os dados do NIC.br ilustram a posição dupla entre liderança geral do ChatGPT e força móvel do aplicativo da Meta.',
+      satellites: [
+        { tag: 'GERAL (16+)', text: 'Entre todos os usuários de internet de 16 anos ou mais, o ChatGPT lidera com 47% das citações.', ref: 'NIC.br, 2026, p. 4' },
+        { tag: 'EXCLUSIVO CELULAR', text: 'No recorte de acesso exclusivo por telefone celular, a liderança passa à IA do WhatsApp (38%).', ref: 'NIC.br, 2026, p. 4' },
+        { tag: 'INTERSECÇÃO', text: 'Outros provedores de IA alcançavam esse mesmo público via versão empresarial do WhatsApp.', ref: 'Urupá, 2026' },
+        { tag: 'DEMARCAÇÃO', text: 'Veto e cobrança tentaram traçar a fronteira entre subcampos a favor da Meta, motivando o CADE.', ref: 'Cap. 2.2, p. 28' }
+      ]
+    },
+
+    /* ---------- 2.3 EXTRATIVISMO E CONCENTRAÇÃO (21 a 25) · Fase 2 ---------- */
+    {
+      id: 21, sectionKey: '2.3',
+      title: 'Capital de informação e extrativismo',
+      snippet: 'Nos mercados digitais, dados extraídos das conversas passam do suporte organizacional ao núcleo da acumulação.',
+      satellites: [
+        { tag: 'CAPITAL INFORMACIONAL', text: 'Bourdieu inclui o capital de informação no capital organizacional assegurado às firmas dominantes.', ref: 'Bourdieu, 2005, p. 25, 28' },
+        { tag: 'EXTRATIVISMO', text: 'Premissa de que usuários são estoques de valor: vida social cristalizada em quilobytes.', ref: 'Morozov, 2018, p. 55-56, 171' },
+        { tag: 'CENTRAL DE CONTAS', text: 'Comunicado Meta (2025): interações com Meta AI orientam recomendações e anúncios em contas ligadas.', ref: 'Meta, 2025' },
+        { tag: 'OPACIDADE', text: 'A vinculação estrutura de modo pouco transparente aquilo que o usuário passa a ver nos feeds.', ref: 'Morozov, 2018, p. 55' }
+      ]
+    },
+    {
+      id: 22, sectionKey: '2.3',
+      title: 'Monopólio como rota de suprimento',
+      snippet: 'No capitalismo de vigilância, barreiras a concorrentes protegem fluxos contínuos de superávit comportamental.',
+      satellites: [
+        { tag: 'CARRO CONECTADO', text: 'Não importa o carro nem a conversa, mas os dados comportamentais extraídos de usá-los.', ref: 'Zuboff, 2021, p. 157' },
+        { tag: 'NOVO SENTIDO', text: 'Mais que fixar preços, práticas monopolistas açambarcam matéria-prima derivada dos usuários.', ref: 'Zuboff, 2021, p. 157' },
+        { tag: 'ROTAS CRÍTICAS', text: 'Protegem rotas de suprimento para a mercadoria não regulada do superávit comportamental.', ref: 'Zuboff, 2021, p. 158' },
+        { tag: 'WHATSAPP', text: 'Controlar rivais no aplicativo resguarda o canal de onde vêm dados para anúncios e recomendações.', ref: 'Cap. 2.3, p. 29' }
+      ]
+    },
+    {
+      id: 23, sectionKey: '2.3',
+      title: 'Concentração e divisão do aprendizado',
+      snippet: 'A escala exigida para treinar sistemas de IA torna poucas intermediárias indispensáveis a usuários e produtores.',
+      satellites: [
+        { tag: 'ESCALA DE TREINO', text: 'Só grandes corporações reúnem dados suficientes, obrigando a economia a aceitar suas condições.', ref: 'Morozov, 2018, p. 155-156' },
+        { tag: 'INTERMEDIAÇÃO', text: 'Mercados digitais concentram-se em poucas firmas indispensáveis a usuários e produtores.', ref: 'Fourcade; Healy, 2024, p. 132' },
+        { tag: 'ASSIMETRIA', text: '"Divisão do aprendizado" (Zuboff) amplia desigualdade ante usuários, empregados e clientes.', ref: 'Fourcade; Healy, 2024, p. 140' },
+        { tag: 'CONCENTRAÇÃO', text: 'Favorece poder de mercado concentrado em detrimento de concorrência entre agentes equivalentes.', ref: 'Fourcade; Healy, 2024, p. 140' }
+      ]
+    },
+    {
+      id: 24, sectionKey: '2.3',
+      title: 'Tendência estrutural à oligopolização',
+      snippet: 'Embora não sejam mercados congelados, a estrutura do setor tende a reproduzir o domínio de poucos gigantes.',
+      satellites: [
+        { tag: 'NÃO CONGELADOS', text: 'Inovações inesperadas ou erros estratégicos podem deslocar empresas específicas.', ref: 'Fourcade; Healy, 2024, p. 140' },
+        { tag: 'REPRODUÇÃO', text: 'Grandes firmas sobreviveram com capital de risco e acumulam recursos para afastar rivais.', ref: 'Fourcade; Healy, 2024, p. 140' },
+        { tag: 'ENTRADA DA META', text: 'Mesmo sem liderar IA no geral, disputa espaço a partir do controle estrutural do WhatsApp.', ref: 'Cap. 2.3, p. 30' },
+        { tag: 'DUPLA AÇÃO', text: 'Distribui seu assistente sem desativação e impõe regras de acesso aos concorrentes no canal.', ref: 'Cap. 2.3, p. 30' }
+      ]
+    },
+    {
+      id: 25, sectionKey: '2.3',
+      title: 'Retroalimentação e poder contratual',
+      snippet: 'Efeitos de rede e aprendizado contínuo ampliam vantagens de escala e convertem domínio em força contratual.',
+      satellites: [
+        { tag: 'SOFTWARE E REDE', text: 'Baixos custos de distribuição e efeitos de rede aceleram a tendência à concentração.', ref: 'Fourcade; Healy, 2024, p. 142' },
+        { tag: 'RETROALIMENTAÇÃO', text: 'Cada interação aprimora o serviço e os modelos de IA generativa, reforçando o líder do canal.', ref: 'Fourcade; Healy, 2024, p. 142-143' },
+        { tag: 'INCENTIVOS', text: 'Plataformas cotidianas têm forte incentivo para exigir mais dados, mesmo contra o bem-estar público.', ref: 'Fourcade; Healy, 2024, p. 143' },
+        { tag: 'CONTRATO', text: 'Monopólio traduz-se em ditar termos de serviço, extrair rendas e desafiar regulações (caso CADE).', ref: 'Fourcade; Healy, 2024, p. 142' }
+      ]
+    },
+
+    /* ---------- 2.4 BARGANHA MAUSSIANA E TERMOS (26 a 31) · Fase 2 ---------- */
+    {
+      id: 26, sectionKey: '2.4',
+      title: 'Data, capta e a dádiva em Mauss',
+      snippet: 'Nada é simplesmente dado nas plataformas: serviços aparentemente gratuitos carregam obrigação e poder.',
+      satellites: [
+        { tag: 'CAPTA', text: 'Howard Becker (1952) criticou chamar de data (coisas dadas) o que seria mais exato chamar capta (tomadas).', ref: 'Fourcade; Healy, 2024, p. 37' },
+        { tag: 'DÁDIVA', text: 'Mauss examina prestações aparentemente livres e gratuitas, mas obrigatórias e interessadas.', ref: 'Mauss, 2017, p. 7' },
+        { tag: 'HAU', text: 'A coisa recebida não é inerte: conserva algo do doador e lhe confere poder sobre o beneficiário.', ref: 'Mauss, 2017, p. 15' },
+        { tag: 'SUBORDINAÇÃO', text: 'Dar manifesta superioridade (magister); aceitar sem retribuir subordina como cliente e servidor.', ref: 'Mauss, 2017, p. 25' }
+      ]
+    },
+    {
+      id: 27, sectionKey: '2.4',
+      title: 'Barganha maussiana e dois lados do mercado',
+      snippet: 'A gratuidade sustenta uma retribuição furtiva em dados e prepara a exploração comercial de ambos os lados.',
+      satellites: [
+        { tag: 'BARGANHA', text: 'Relações que se apresentam como dádivas gratuitas, mas exigem retribuição furtiva em dados.', ref: 'Fourcade; Healy, 2024, p. 42-43' },
+        { tag: 'DESCONHECIMENTO', text: 'Dimensão econômica da entrega de dados e contatos permanece mal percebida (Bourdieu).', ref: 'Fourcade; Healy, 2024, p. 41, 43' },
+        { tag: 'SOCIABILIDADE', text: 'Gratuidade garante alcance e fluxo contínuo sobre a vida social, do cumprimento à piada.', ref: 'Fourcade; Healy, 2024, p. 39, 47' },
+        { tag: 'QUASE-MONOPÓLIO', text: 'Atingido o domínio, passa a cobrar pelo que antes oferecia sem deixar de monetizar dados.', ref: 'Fourcade; Healy, 2024, p. 152-153' }
+      ]
+    },
+    {
+      id: 28, sectionKey: '2.4',
+      title: 'Assimetria entre orgânico e anúncios pagos',
+      snippet: 'O confronto entre plano ao TSE e petição do MPF expõe a tensão entre usuários gratuitos e anunciantes pagantes.',
+      satellites: [
+        { tag: 'RELATO AO TSE', text: 'Meta declara Padrões de Publicidade mais rígidos, revisão pré/pós e Biblioteca de Anúncios por 7 anos.', ref: 'Meta, 2026, p. 20, 38-39' },
+        { tag: 'AÇÃO DO MPF', text: 'Apoiada em >1.100 relatos (CTRL+Z e DiraCom), denuncia rigor automatizado sobre orgânico cívico/estudantil.', ref: 'Brasil, 2026e, p. 32, 51' },
+        { tag: 'PERMISSIVIDADE', text: 'Em contraste, aponta aprovação de anúncios pagos veiculando golpes, fraudes e desinformação.', ref: 'Brasil, 2026e, p. 32, 51' },
+        { tag: 'CONFRONTO', text: 'Lidos em uso (Prior), os documentos revelam a tensão estrutural do mercado de dois lados.', ref: 'Fourcade; Healy, 2024, p. 48, 152' }
+      ]
+    },
+    {
+      id: 29, sectionKey: '2.4',
+      title: 'Margem estreita de recusa e mágica jurídica',
+      snippet: 'Efeitos de rede tornam mistificação tratar a adesão aos termos de serviço como contrato livre e voluntário.',
+      satellites: [
+        { tag: 'RECUSA ILUSÓRIA', text: 'Como nas sociedades estudadas por Mauss, não há direito efetivo nem interesse prático de recusar.', ref: 'Mauss, 2017, p. 24-25' },
+        { tag: 'INDISPENSABILIDADE', text: 'Efeitos de rede tornam os serviços essenciais, esvaziando a ideia de escolha voluntária.', ref: 'Fourcade; Healy, 2024, p. 43-44' },
+        { tag: 'MÁGICA JURÍDICA', text: 'Termos de serviço sublimam a vontade corporativa, dando aparência racional a troca assimétrica.', ref: 'Fourcade; Healy, 2024, p. 43-44' },
+        { tag: 'SEM RECUSA', text: 'Personalização com IA (2025) sem opt-out geral e invocação contratual sobre bloqueios em 2026.', ref: 'Meta, 2025; Brasil, 2026e' }
+      ]
+    },
+    {
+      id: 30, sectionKey: '2.4',
+      title: 'Morte digital e exigência de biometria',
+      snippet: 'Nos conflitos eleitorais de 2026, o custo de sair e a coleta biométrica concretizam a noção de capta.',
+      satellites: [
+        { tag: 'ACEITE TÁCITO', text: 'No WhatsApp, uso contínuo vale como aceitação de termos futuros; discordar exige excluir a conta.', ref: 'Meta, 2026, p. 79' },
+        { tag: 'MORTE DIGITAL', text: 'Coletivos estudantis, veículos e movimentos se autocensuram por medo de perder seu histórico.', ref: 'Brasil, 2026e, p. 31' },
+        { tag: 'BIOMETRIA', text: 'Cobrança de reconhecimento facial de administradores individuais para manter/reaver perfis coletivos.', ref: 'Brasil, 2026e, p. 18, 30-31, 55' },
+        { tag: 'CAPTA CONCRETO', text: 'Prática vedada em liminar: dados sensíveis tomados sob o peso das condições de acesso.', ref: 'Fourcade; Healy, 2024, p. 37' }
+      ]
+    },
+    {
+      id: 31, sectionKey: '2.4',
+      title: 'Campo de lutas e recurso ao Estado',
+      snippet: 'Condições contratuais assimétricas não ficam incontestadas: agentes dominados acionam o Estado para alterar o jogo.',
+      satellites: [
+        { tag: 'FORÇAS E LUTAS', text: 'Para Bourdieu, o campo econômico é simultaneamente campo de forças e campo de lutas.', ref: 'Bourdieu, 2005, p. 33, 40' },
+        { tag: 'MEDIAÇÃO ESTATAL', text: 'Agentes dominados podem recorrer ao Estado para modificar as regras do jogo a seu favor.', ref: 'Bourdieu, 2005, p. 40' },
+        { tag: 'AÇÃO ESTRUTURAL', text: 'O Estado vai além da arbitragem pontual e molda as próprias condições de funcionamento do mercado.', ref: 'Cap. 2.4, p. 33' },
+        { tag: 'PONTE PARA 2.5', text: 'Prepara a análise do embate histórico da empresa com o Estado nos EUA e no Brasil.', ref: 'Cap. 2.4, p. 33' }
+      ]
+    },
+
+    /* ---------- 2.5 A EMPRESA DIANTE DO ESTADO (32 a 42) · Fase 3 ---------- */
+    {
+      id: 32, sectionKey: '2.5',
+      title: 'Intervenção direta de agências no Brasil',
+      snippet: 'Decisões recentes da ANPD e do CADE inserem-se numa trajetória ampla de confronto e negociação com o poder público.',
+      satellites: [
+        { tag: 'ANPD (2024)', text: 'Suspensão cautelar do uso de dados pessoais para treinar sistemas de IA da empresa.', ref: 'Brasil, 2024[1]' },
+        { tag: 'CADE (2026)', text: 'Suspensão de cláusulas restritivas no WhatsApp e reconhecimento do descumprimento da medida.', ref: 'Brasil, 2026[2]; 2026[6]' },
+        { tag: 'TRAJETÓRIA', text: 'Longe de isolados, os episódios integram disputa contínua entre empresa e instâncias estatais.', ref: 'Cap. 2.5, p. 33' },
+        { tag: 'ROTEIRO 2.5', text: 'Examina ameaças antitruste nos EUA, gênese da LGPD e embates regulatórios de 2026 no Brasil.', ref: 'Cap. 2.5, p. 33' }
+      ]
+    },
+    {
+      id: 33, sectionKey: '2.5',
+      title: 'Precedentes antitruste nos Estados Unidos',
+      snippet: 'A memória de grandes processos antitruste e sanções bilionárias moldou a postura defensiva da companhia.',
+      satellites: [
+        { tag: 'CASO IBM', text: 'Ação antitruste (1969–1982) restringiu a empresa quando controlava ~70% dos computadores.', ref: 'Fisher, 2023, p. 24-25' },
+        { tag: 'CASO MICROSOFT', text: 'Nos anos 1990, ordem de cisão (depois revertida) derrubou ações à metade e desgastou a marca.', ref: 'Fisher, 2023, p. 24-25' },
+        { tag: 'PRESSÃO TRUMP', text: 'Republicanos trataram plataformas como adversárias e ameaçaram investigá-las, regulá-las ou cindi-las.', ref: 'Fisher, 2023, p. 24-25' },
+        { tag: 'MULTA FTC', text: 'Em 2019, a Comissão Federal de Comércio aplicou multa de US$ 5 bilhões por violação de privacidade.', ref: 'Fisher, 2023, p. 24-25' }
+      ]
+    },
+    {
+      id: 34, sectionKey: '2.5',
+      title: 'Lobby em Washington e CEO de guerra',
+      snippet: 'Para repelir a regulação federal, a empresa combinou gastos milionários com uma postura executiva de confronto.',
+      satellites: [
+        { tag: 'PRESENÇA POLÍTICA', text: 'Assim como o Google, passou a manter operação fixa e gastos milionários de lobby em Washington.', ref: 'Fisher, 2023, p. 25' },
+        { tag: 'EM GUERRA', text: 'Em 2018, Zuckerberg declarou aos principais executivos que a empresa estava em guerra.', ref: 'Fisher, 2023, p. 25, 27' },
+        { tag: 'CEO DE GUERRA', text: 'Postura típica do Vale do Silício adotada quando cresce pressão regulatória ou de mercado.', ref: 'Fisher, 2023, p. 25, 27' },
+        { tag: 'ESTRATÉGIA', text: 'Repelir ameaças de cisão e multas exigia agir diretamente sobre quem podia regulá-la.', ref: 'Cap. 2.5, p. 34' }
+      ]
+    },
+    {
+      id: 35, sectionKey: '2.5',
+      title: 'Concessões políticas nas decisões internas',
+      snippet: 'A influência republicana sobre a fiscalização federal pesou diretamente em ajustes algorítmicos do Facebook.',
+      satellites: [
+        { tag: 'FISCALIZAÇÃO', text: 'Em 2018–2019, a pressão de legisladores republicanos moldou decisões da área de políticas públicas.', ref: 'Fisher, 2023, p. 27-28' },
+        { tag: 'ALGORITMO BARRADO', text: 'Diretoria vetou mudança que daria destaque à imprensa por receio de acusação de viés progressista.', ref: 'Fisher, 2023, p. 27-28' },
+        { tag: 'AUDITORIA', text: 'Empresa contratou ex-senador republicano para avaliar suposto viés anticonservador da rede.', ref: 'Fisher, 2023, p. 27-28' },
+        { tag: 'INTERESSE PÚBLICO', text: 'Para Fisher, o interesse público foi sacrificado para evitar objeções até hipotéticas.', ref: 'Fisher, 2023, p. 27-28' }
+      ]
+    },
+    {
+      id: 36, sectionKey: '2.5',
+      title: 'Origem da LGPD e interesses empresariais',
+      snippet: 'No Brasil, a disputa pelo poder estatal de regulamentar atravessou desde 2012 a formulação da lei de dados.',
+      satellites: [
+        { tag: 'PODER ESTATAL', text: 'A competição econômica assume frequentemente forma de luta pelo poder estatal de regulamentar.', ref: 'Bourdieu, 2005, p. 39-40' },
+        { tag: 'INÍCIO EM 2012', text: 'Projeto apresentado na Câmara surgiu após conferências e reuniões de empresas de marketing.', ref: 'Tumelero et al., 2026, p. 130' },
+        { tag: 'INTERESSES DISTINTOS', text: 'Clivagem entre empresas cujo negócio é vender dados e aquelas que coletam como atividade-meio.', ref: 'Tumelero et al., 2026, p. 131' },
+        { tag: 'RECONSTITUIÇÃO', text: 'Análise cruza tramitação nas duas Casas com entrevistas de participantes do processo.', ref: 'Tumelero et al., 2026' }
+      ]
+    },
+    {
+      id: 37, sectionKey: '2.5',
+      title: 'Cambridge Analytica destrava a votação',
+      snippet: 'O escândalo envolvendo dados do Facebook alterou o clima político e tirou a LGPD da paralisia em 2018.',
+      satellites: [
+        { tag: 'PARALISIA INICIAL', text: 'Nos primeiros meses de 2018, participantes consideravam inviável aprovar a lei naquele ano.', ref: 'Tumelero et al., 2026, p. 132' },
+        { tag: 'REVELAÇÕES (MAR. 2018)', text: 'Uso de dados do Facebook para perfilar eleitores neutros pró-Trump e com impacto no Brexit.', ref: 'Tumelero et al., 2026, p. 132' },
+        { tag: 'CRISE DE CONFIANÇA', text: 'Entrevistados identificam crise no setor da economia da informação a partir do episódio.', ref: 'Tumelero et al., 2026, p. 132' },
+        { tag: 'VIRADA POLÍTICA', text: 'O tema despertou interesse sem precedentes e destravou a tramitação legislativa no Brasil.', ref: 'Tumelero et al., 2026, p. 132' }
+      ]
+    },
+    {
+      id: 38, sectionKey: '2.5',
+      title: 'RGPD, OCDE e disputa de lobbies',
+      snippet: 'Pressões internacionais e lobbies norte-americano e europeu moldaram a urgência e os limites do texto brasileiro.',
+      satellites: [
+        { tag: 'RGPD EUROPEU', text: 'Entrada em aplicação do Regulamento Geral de Proteção de Dados da União Europeia em maio de 2018.', ref: 'Tumelero et al., 2026, p. 133' },
+        { tag: 'REQUISITO OCDE', text: 'Candidatura do Brasil exigia lei de proteção de dados e órgão supervisor independente e autônomo.', ref: 'Tumelero et al., 2026, p. 133, 136' },
+        { tag: 'EMENDAS', text: 'Setores e empresas propuseram alterações capazes de comprometer integralmente os projetos.', ref: 'Tumelero et al., 2026, p. 133' },
+        { tag: 'CORRELAÇÃO', text: 'Brasil descrito como espaço de disputa entre um lobby forte dos EUA e outro da Europa.', ref: 'Tumelero et al., 2026, p. 133' }
+      ]
+    },
+    {
+      id: 39, sectionKey: '2.5',
+      title: 'A lei que protege os dados, não as pessoas',
+      snippet: 'A síntese entre Câmara e Senado acomodou informações pessoais como ativos legítimos de mercado.',
+      satellites: [
+        { tag: 'DISPUTA ENTRE CASAS', text: 'Governo favorecia o texto do Senado, mais brando com o setor privado e omisso sobre o público.', ref: 'Tumelero et al., 2026, p. 133-134' },
+        { tag: 'ACORDO NA CÂMARA', text: 'Relator articulou nos bastidores o acordo que garantiu aprovação unânime na Câmara primeiro.', ref: 'Tumelero et al., 2026, p. 133-134' },
+        { tag: 'SÍNTESE POSSÍVEL', text: 'O consenso não eliminou tensões, mas equilibrou interesses divergentes em disputa.', ref: 'Tumelero et al., 2026, p. 136' },
+        { tag: 'ATIVOS DE MERCADO', text: 'Informações pessoais passaram a figurar como ativos negociáveis de que o indivíduo dispõe.', ref: 'Tumelero et al., 2026, p. 123, 135' }
+      ]
+    },
+    {
+      id: 40, sectionKey: '2.5',
+      title: 'Plano ao TSE (ago. 2026): credencial e escudo',
+      snippet: 'Lido em uso, o documento habilita a venda de impulsionamento eleitoral enquanto resguarda segredos operacionais.',
+      satellites: [
+        { tag: 'CREDENCIAMENTO', text: 'Solicita habilitação para oferecer impulsionamento pago (Res. 23.610/19 e Port. 463/26).', ref: 'Meta, 2026, p. 36' },
+        { tag: 'SIGILO CONSTITUCIONAL', text: 'Tarja trechos invocando livre iniciativa e concorrência (CF, art. 170) e propriedade industrial (art. 5º, XXIX).', ref: 'Meta, 2026, p. 3-4' },
+        { tag: 'SEGREDO DE NEGÓCIO', text: 'Aciona a Lei nº 9.279/1996 e delimita o alcance de seus deveres sob LGPD e Marco Civil.', ref: 'Meta, 2026, p. 3-4' },
+        { tag: 'LEITURA EM USO', text: 'Não é adesão passiva: funciona como credencial de mercado e barreira de autonomia corporativa.', ref: 'Prior, 2003, p. 66-67' }
+      ]
+    },
+    {
+      id: 41, sectionKey: '2.5',
+      title: 'Outubro de 2026: embate diante de um Estado plural',
+      snippet: 'Nos bloqueios de perfis, a recusa em entregar critérios técnicos expôs a disputa sobre qual regime rege a empresa.',
+      satellites: [
+        { tag: 'ÓRGÃOS CONCORRENTES', text: 'PFDC/MPF, SEDIGI/MJSP e ANPD somam-se na apuração de desconformidades na moderação.', ref: 'Brasil, 2026e, p. 3, 11-12, 35' },
+        { tag: 'NORMAS ACIONADAS', text: 'Apontam possível descumprimento da LGPD, do Marco Civil da Internet e do Decreto nº 12.975/2026.', ref: 'Brasil, 2026e, p. 11-12, 35' },
+        { tag: 'RECUSA TÉCNICA', text: 'Notificada sobre critérios e equipes, a Meta limitou-se a invocar Termos e Padrões da Comunidade.', ref: 'Brasil, 2026e, p. 13-14' },
+        { tag: 'JUDICIALIZAÇÃO', text: 'A recusa em entregar dados técnicos levou o MPF à ação civil pública; enquadramento vai ao Cap. 4.', ref: 'Brasil, 2026e, p. 13-14' }
+      ]
+    },
+    {
+      id: 42, sectionKey: '2.5',
+      title: 'Síntese do capítulo e ponte ao Capítulo 3',
+      snippet: 'É a partir dessa posição dominante e dessa disputa regulatória que operam os classificadores automatizados.',
+      satellites: [
+        { tag: 'CONTINUIDADE', text: 'A mesma empresa do impulso da LGPD hoje se credencia no TSE e responde a ANPD, CADE, MPF e MJSP.', ref: 'Cap. 2.5, p. 37' },
+        { tag: 'MESMOS DADOS', text: 'Os dados acomodados como ativos na LGPD são os mesmos barrados pela ANPD no treino de IA em 2024.', ref: 'Cap. 2.5, p. 37' },
+        { tag: 'EIXOS DA DISPUTA', text: 'Circulação de dados, regras de acesso aos canais controlados e limites da autonomia contratual.', ref: 'Cap. 2.5, p. 37' },
+        { tag: 'PONTE CAP. 3', text: 'Prepara a análise dos classificadores de aprendizado de máquina, opacidade e modulação eleitoral.', ref: 'Cap. 2.5, p. 37' }
+      ]
+    }
+  ];
+
+  /* Geometria vertical rigorosamente fixa */
+  const CARD_H = 168;
+  const CONN_H = 52;
+  const STRIDE_Y = CARD_H + CONN_H;
+
+  /* ==================== ESTADO ==================== */
+  let currentIndex = 0;
+  let isExpanded = false;
+
+  /* ==================== REFERÊNCIAS DOM ==================== */
+  const tabsEl = document.getElementById('cf2-tabs');
+  const mapBtn = document.getElementById('cf2-map-btn');
+  const stageEl = document.getElementById('cf2-stage');
+  const viewportEl = document.getElementById('cf2-viewport');
+  const trackEl = document.getElementById('cf2-track');
+  const satClusterEl = document.getElementById('cf2-sat-cluster');
+  const mobSatCloseBtn = document.getElementById('cf2-mob-sat-close');
+
+  const satCards = {
+    tl: document.getElementById('cf2-sat-tl'),
+    bl: document.getElementById('cf2-sat-bl'),
+    tr: document.getElementById('cf2-sat-tr'),
+    br: document.getElementById('cf2-sat-br')
+  };
+  const arrowPaths = {
+    tl: document.getElementById('cf2-arrow-tl'),
+    bl: document.getElementById('cf2-arrow-bl'),
+    tr: document.getElementById('cf2-arrow-tr'),
+    br: document.getElementById('cf2-arrow-br')
+  };
+
+  const progressFillEl = document.getElementById('cf2-progress-fill');
+  const counterEl = document.getElementById('cf2-counter');
+  const dotsEl = document.getElementById('cf2-dots');
+  const prevBtn = document.getElementById('cf2-prev');
+  const nextBtn = document.getElementById('cf2-next');
+  const detailBtn = document.getElementById('cf2-detail-btn');
+
+  const modalEl = document.getElementById('cf2-modal');
+  const modalCloseBtn = document.getElementById('cf2-modal-close');
+  const modalListEl = document.getElementById('cf2-modal-list');
+
+  /* ==================== CONSTRUÇÃO INICIAL ==================== */
+  function buildTabs() {
+    tabsEl.innerHTML = '';
+    SECTIONS.forEach((sec) => {
+      const firstIdx = STEPS.findIndex((s) => s.sectionKey === sec.key);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cf2-tab';
+      btn.setAttribute('role', 'tab');
+      btn.dataset.sectionKey = sec.key;
+      btn.dataset.phase = sec.phase;
+      btn.title = sec.fullLabel;
+      btn.innerHTML = `<span class="cf2-tab-num">${sec.num}</span><span>${sec.label}</span>`;
+      btn.addEventListener('click', () => {
+        if (firstIdx >= 0) goTo(firstIdx);
+      });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function buildTrack() {
+    trackEl.innerHTML = '';
+    STEPS.forEach((step, idx) => {
+      const sec = SECTION_MAP[step.sectionKey];
+      const slot = document.createElement('div');
+      slot.className = 'cf2-slot';
+      slot.dataset.index = String(idx);
+
+      slot.innerHTML = `
+        <article class="cf2-card" data-phase="${sec.phase}">
+          <div class="cf2-card-top">
+            <span class="cf2-kicker">${sec.key === 'Abertura' ? 'Abertura' : 'Seção ' + sec.key} · ${step.id}/${STEPS.length}</span>
+            <span class="cf2-hint-pill">+ detalhes</span>
+          </div>
+          <h3 class="cf2-card-title">${step.title}</h3>
+          <p class="cf2-card-snippet">${step.snippet}</p>
+        </article>
+      `;
+
+      slot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (idx === currentIndex) {
+          toggleExpanded();
+        } else if (!isExpanded && Math.abs(idx - currentIndex) === 1) {
+          goTo(idx);
+        }
+      });
+
+      trackEl.appendChild(slot);
+
+      if (idx < STEPS.length - 1) {
+        const nextStep = STEPS[idx + 1];
+        const nextSec = SECTION_MAP[nextStep.sectionKey];
+        const isChange = nextStep.sectionKey !== step.sectionKey;
+        const stroke = PHASE_CONN_COLOR[nextSec.phase];
+
+        const conn = document.createElement('div');
+        conn.className = 'cf2-conn';
+        conn.dataset.from = String(idx);
+        conn.dataset.phase = nextSec.phase;
+        conn.title = `Avançar para o passo ${idx + 2}`;
+
+        const pill = isChange ? `<span class="cf2-conn-pill">${nextSec.num} · ${nextSec.label}</span>` : '';
+        conn.innerHTML = `
+          ${pill}
+          <svg width="22" height="52" viewBox="0 0 22 52" aria-hidden="true">
+            <path d="M 11 6 L 11 40" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M 5.5 34 L 11 45 L 16.5 34" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        `;
+
+        conn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!isExpanded) goTo(idx + 1);
+        });
+
+        trackEl.appendChild(conn);
+      }
+    });
+  }
+
+  function buildModal() {
+    modalListEl.innerHTML = '';
+    SECTIONS.forEach((sec) => {
+      const group = document.createElement('div');
+      group.className = 'cf2-map-group';
+
+      const heading = document.createElement('div');
+      heading.className = 'cf2-map-group-title';
+      heading.dataset.phase = sec.phase;
+      heading.textContent = sec.fullLabel;
+      group.appendChild(heading);
+
+      STEPS.forEach((step, idx) => {
+        if (step.sectionKey !== sec.key) return;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'cf2-map-item';
+        item.dataset.index = String(idx);
+        item.innerHTML = `
+          <span class="cf2-map-num" data-phase="${sec.phase}">${step.id}</span>
+          <span class="cf2-map-label">${step.title}</span>
+          <span class="cf2-map-now"></span>
+        `;
+        item.addEventListener('click', () => {
+          closeModal();
+          goTo(idx);
+        });
+        group.appendChild(item);
+      });
+
+      modalListEl.appendChild(group);
+    });
+  }
+
+  function renderSectionDots(sectionKey) {
+    dotsEl.innerHTML = '';
+    STEPS.forEach((step, idx) => {
+      if (step.sectionKey !== sectionKey) return;
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'cf2-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-selected', idx === currentIndex ? 'true' : 'false');
+      dot.title = `${step.id}. ${step.title}`;
+      dot.setAttribute('aria-label', `Passo ${step.id}: ${step.title}`);
+      if (idx === currentIndex) dot.classList.add('is-active');
+      else if (idx < currentIndex) dot.classList.add('is-done');
+      dot.addEventListener('click', () => goTo(idx));
+      dotsEl.appendChild(dot);
+    });
+  }
+
+  /* ==================== CÂMERA VERTICAL (ZERO FLUTUAÇÃO) ==================== */
+  function updateCamera(animate) {
+    const vpH = viewportEl.clientHeight;
+    if (!vpH) return;
+
+    if (!animate) {
+      trackEl.style.transition = 'none';
+    }
+
+    const centerY = currentIndex * STRIDE_Y + CARD_H / 2;
+    const ty = Math.round(vpH / 2 - centerY);
+    trackEl.style.transform = `translate3d(-50%, ${ty}px, 0)`;
+
+    if (!animate) {
+      void trackEl.offsetWidth;
+      trackEl.style.transition = '';
+    }
+  }
+
+  /* ==================== BALÕES SATÉLITES E SETAS SVG ==================== */
+  function populateSatellites(step, sec) {
+    const keys = ['tl', 'bl', 'tr', 'br'];
+    const stroke = PHASE_ARROW_COLOR[sec.phase];
+    keys.forEach((k, i) => {
+      const item = step.satellites[i];
+      const card = satCards[k];
+      card.querySelector('.cf2-sat-tag').textContent = item ? item.tag : '';
+      card.querySelector('.cf2-sat-text').textContent = item ? item.text : '';
+      card.querySelector('.cf2-sat-ref').textContent = item && item.ref ? item.ref : '';
+      arrowPaths[k].setAttribute('stroke', stroke);
+    });
+  }
+
+  function drawArrows() {
+    if (!isExpanded || window.innerWidth <= 900 || !sectionEl.classList.contains('active')) return;
+    const activeSlot = trackEl.querySelector(`.cf2-slot[data-index="${currentIndex}"]`);
+    if (!activeSlot) return;
+
+    const stageRect = stageEl.getBoundingClientRect();
+    const cardRect = activeSlot.getBoundingClientRect();
+    if (!stageRect.width || !cardRect.width) return;
+
+    const leftX = cardRect.left - stageRect.left;
+    const rightX = cardRect.right - stageRect.left;
+    const topY = (cardRect.top - stageRect.top) + cardRect.height * 0.34;
+    const botY = (cardRect.top - stageRect.top) + cardRect.height * 0.66;
+
+    const specs = [
+      { key: 'tl', side: 'left', sx: leftX, sy: topY },
+      { key: 'bl', side: 'left', sx: leftX, sy: botY },
+      { key: 'tr', side: 'right', sx: rightX, sy: topY },
+      { key: 'br', side: 'right', sx: rightX, sy: botY }
+    ];
+
+    specs.forEach((cfg) => {
+      const satRect = satCards[cfg.key].getBoundingClientRect();
+      if (!satRect.width) return;
+
+      const ex = cfg.side === 'left'
+        ? (satRect.right - stageRect.left) + 2
+        : (satRect.left - stageRect.left) - 2;
+      const ey = (satRect.top - stageRect.top) + satRect.height / 2;
+
+      const dx = Math.abs(ex - cfg.sx);
+      const bend = Math.max(18, dx * 0.5);
+      const c1x = cfg.side === 'left' ? cfg.sx - bend : cfg.sx + bend;
+      const c2x = cfg.side === 'left' ? ex + bend : ex - bend;
+
+      const d = `M ${cfg.sx.toFixed(1)} ${cfg.sy.toFixed(1)} C ${c1x.toFixed(1)} ${cfg.sy.toFixed(1)}, ${c2x.toFixed(1)} ${ey.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      arrowPaths[cfg.key].setAttribute('d', d);
+    });
+  }
+
+  function setExpanded(nextState) {
+    if (isExpanded === nextState) return;
+    isExpanded = nextState;
+    stageEl.classList.toggle('is-expanded', isExpanded);
+    satClusterEl.setAttribute('aria-hidden', String(!isExpanded));
+    detailBtn.setAttribute('aria-pressed', String(isExpanded));
+    detailBtn.textContent = isExpanded ? 'Ocultar' : 'Detalhes';
+
+    const activeHint = trackEl.querySelector(`.cf2-slot[data-index="${currentIndex}"] .cf2-hint-pill`);
+    if (activeHint) {
+      activeHint.textContent = isExpanded ? '− fechar' : '+ detalhes';
+    }
+
+    if (isExpanded) {
+      requestAnimationFrame(() => drawArrows());
+    }
+  }
+
+  function toggleExpanded() {
+    setExpanded(!isExpanded);
+  }
+
+  /* ==================== ATUALIZAÇÃO DE ESTADO ==================== */
+  function updateUI(animateCamera) {
+    const step = STEPS[currentIndex];
+    const sec = SECTION_MAP[step.sectionKey];
+
+    sectionEl.dataset.phase = sec.phase;
+
+    tabsEl.querySelectorAll('.cf2-tab').forEach((btn) => {
+      btn.setAttribute('aria-selected', btn.dataset.sectionKey === step.sectionKey ? 'true' : 'false');
+    });
+
+    trackEl.querySelectorAll('.cf2-slot').forEach((slot) => {
+      const idx = Number(slot.dataset.index);
+      const dist = Math.abs(idx - currentIndex);
+      slot.classList.toggle('is-active', dist === 0);
+      slot.classList.toggle('is-adjacent', dist === 1);
+      slot.classList.toggle('is-distant', dist > 1);
+      const pill = slot.querySelector('.cf2-hint-pill');
+      if (pill) {
+        pill.textContent = (dist === 0 && isExpanded) ? '− fechar' : '+ detalhes';
+      }
+    });
+
+    trackEl.querySelectorAll('.cf2-conn').forEach((conn) => {
+      const fromIdx = Number(conn.dataset.from);
+      const isLit = fromIdx === currentIndex;
+      const isNear = fromIdx === currentIndex - 1 || fromIdx === currentIndex;
+      conn.classList.toggle('is-lit', isLit);
+      conn.classList.toggle('is-muted', isNear && !isLit);
+      conn.classList.toggle('is-distant', !isNear);
+    });
+
+    const pct = ((currentIndex + 1) / STEPS.length) * 100;
+    progressFillEl.style.width = `${pct.toFixed(2)}%`;
+    counterEl.textContent = `${step.id} / ${STEPS.length}`;
+    renderSectionDots(step.sectionKey);
+
+    modalListEl.querySelectorAll('.cf2-map-item').forEach((item) => {
+      const idx = Number(item.dataset.index);
+      const isCur = idx === currentIndex;
+      item.classList.toggle('is-current', isCur);
+      item.querySelector('.cf2-map-now').textContent = isCur ? 'Atual' : '';
+    });
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === STEPS.length - 1;
+    nextBtn.textContent = currentIndex === STEPS.length - 1 ? 'Fim (42/42)' : 'Próximo ↓';
+
+    populateSatellites(step, sec);
+    updateCamera(animateCamera);
+  }
+
+  function goTo(index) {
+    const clamped = Math.max(0, Math.min(STEPS.length - 1, index));
+    if (clamped === currentIndex) {
+      if (isExpanded) setExpanded(false);
+      return;
+    }
+    if (isExpanded) setExpanded(false);
+    currentIndex = clamped;
+    updateUI(true);
+  }
+
+  function openModal() {
+    modalEl.classList.add('is-open');
+    modalEl.setAttribute('aria-hidden', 'false');
+    const curItem = modalListEl.querySelector('.cf2-map-item.is-current');
+    if (curItem) curItem.scrollIntoView({ block: 'nearest' });
+    modalCloseBtn.focus({ preventScroll: true });
+  }
+
+  function closeModal() {
+    if (!modalEl.classList.contains('is-open')) return;
+    modalEl.classList.remove('is-open');
+    modalEl.setAttribute('aria-hidden', 'true');
+  }
+
+  /* ==================== EVENTOS ==================== */
+  prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+  nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+  detailBtn.addEventListener('click', () => toggleExpanded());
+  mapBtn.addEventListener('click', openModal);
+  modalCloseBtn.addEventListener('click', closeModal);
+
+  mobSatCloseBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setExpanded(false);
+  });
+
+  stageEl.addEventListener('click', () => {
+    if (isExpanded) setExpanded(false);
+  });
+
+  Object.keys(satCards).forEach((k) => {
+    satCards[k].addEventListener('click', (e) => e.stopPropagation());
+  });
+
+  modalEl.addEventListener('click', (e) => {
+    if (e.target === modalEl) closeModal();
+  });
+
+  /* Teclado: ativo apenas quando #cap2-fluxo está visível; nunca intercepta ArrowLeft/ArrowRight */
+  window.addEventListener('keydown', (e) => {
+    if (!sectionEl.classList.contains('active')) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target && (e.target.isContentEditable || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) return;
+
+    const drawer = document.getElementById('chapter-drawer');
+    if (drawer && drawer.classList.contains('open')) return;
+
+    if (e.key === 'Escape') {
+      if (modalEl.classList.contains('is-open')) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+      } else if (isExpanded) {
+        e.preventDefault();
+        e.stopPropagation();
+        setExpanded(false);
+      }
+      return;
+    }
+
+    if (modalEl.classList.contains('is-open')) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      goTo(currentIndex + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      goTo(currentIndex - 1);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      if (e.target && e.target.closest('button, a')) return;
+      e.preventDefault();
+      toggleExpanded();
+    }
+  }, true);
+
+  /* Recalcula câmera e setas quando #cap2-fluxo ganha .active no site (pois oculto tem altura 0) */
+  function syncGeometry() {
+    if (!sectionEl.classList.contains('active')) {
+      closeModal();
+      if (isExpanded) setExpanded(false);
+      return;
+    }
+    requestAnimationFrame(() => {
+      updateCamera(false);
+      if (isExpanded) drawArrows();
+    });
+  }
+
+  if (typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver((mutations) => {
+      for (let i = 0; i < mutations.length; i++) {
+        if (mutations[i].attributeName === 'class') {
+          syncGeometry();
+          break;
+        }
+      }
+    });
+    mo.observe(sectionEl, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      if (!sectionEl.classList.contains('active')) return;
+      updateCamera(false);
+      if (isExpanded) drawArrows();
+    });
+    ro.observe(stageEl);
+    ro.observe(viewportEl);
+  }
+
+  window.addEventListener('resize', syncGeometry);
+  window.addEventListener('hashchange', syncGeometry);
+
+  satCards.tl.addEventListener('transitionend', () => {
+    if (isExpanded) drawArrows();
+  });
+
+  /* ==================== INICIALIZAÇÃO ==================== */
+  buildTabs();
+  buildTrack();
+  buildModal();
+  updateUI(false);
+})();
+</script>
+<!-- CAP2_FLUXO_V1_JS_END -->
 </body></html>
